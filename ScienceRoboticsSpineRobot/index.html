@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A minimally invasive robotic spinal surgical system for anterior lumbar nerve decompression</title>
+  <meta name="description" content="Project page for the Science Robotics paper: A minimally invasive robotic spinal surgical system for anterior lumbar nerve decompression.">
+  <meta property="og:title" content="A minimally invasive robotic spinal surgical system for anterior lumbar nerve decompression">
+  <meta property="og:description" content="Science Robotics project page with paper, supplementary materials, and movies.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172029;
+      --muted: #586674;
+      --line: #d9e0e7;
+      --paper: #ffffff;
+      --wash: #f5f7f9;
+      --accent: #2d6cdf;
+      --accent-dark: #1d4fa8;
+      --warm: #c35a2e;
+      --green: #2d7a5e;
+      --shadow: 0 18px 45px rgba(31, 45, 61, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.58;
+      background: var(--paper);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid rgba(217, 224, 231, 0.86);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      color: var(--ink);
+      font-weight: 720;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(245, 247, 249, 0.98), rgba(255, 255, 255, 0.9)),
+        radial-gradient(circle at 12% 8%, rgba(45, 108, 223, 0.18), transparent 34%),
+        radial-gradient(circle at 88% 22%, rgba(45, 122, 94, 0.14), transparent 30%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 70px 22px 52px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--warm);
+      font-size: 14px;
+      font-weight: 760;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 4.7vw, 56px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      max-width: 920px;
+    }
+
+    .authors {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 860px;
+    }
+
+    .venue {
+      margin: 16px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 15px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      color: #fff;
+      background: var(--accent);
+      font-weight: 760;
+      line-height: 1;
+      box-shadow: 0 8px 18px rgba(45, 108, 223, 0.22);
+    }
+
+    .button:hover {
+      color: #fff;
+      background: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      background: #fff;
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .button.secondary:hover {
+      color: var(--accent-dark);
+      background: var(--wash);
+    }
+
+    .hero-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #0e1620;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #0e1620;
+    }
+
+    .panel-caption {
+      padding: 14px 16px 16px;
+      color: #d8e1ec;
+      font-size: 14px;
+      background: #111b26;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 22px 76px;
+    }
+
+    section {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:last-child {
+      border-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .lead {
+      max-width: 920px;
+      color: #304150;
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 20px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .stat {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent-dark);
+      font-size: 30px;
+      font-weight: 820;
+      line-height: 1;
+    }
+
+    .video-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f1720;
+    }
+
+    .video-body {
+      padding: 16px;
+    }
+
+    .video-body p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .resource-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .resource {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--wash);
+    }
+
+    .resource strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .resource span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 18px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #111820;
+      color: #e8eef5;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 22px 42px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    @media (max-width: 880px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+      }
+
+      .grid.three,
+      .grid.two {
+        grid-template-columns: 1fr;
+      }
+
+      .resource {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .authors,
+      .lead {
+        font-size: 16px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      main {
+        padding-top: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Project home">
+          <span class="brand-mark">SR</span>
+          <span>Science Robotics Project</span>
+        </a>
+        <div class="nav-links">
+          <a href="#abstract">Abstract</a>
+          <a href="#system">System</a>
+          <a href="#movies">Movies</a>
+          <a href="#resources">Resources</a>
+          <a href="#citation">Citation</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Science Robotics · 2026</p>
+          <h1>A minimally invasive robotic spinal surgical system for anterior lumbar nerve decompression</h1>
+          <p class="authors">Qingxiang Zhao, Xiandi Wang, Xin Zhong, Runfeng Zhu, Peizhi Zhou, Dan Pu, Baitao Lin, Tao Li, Shiyuan Sui, Haonan Zhou, Yuxi Cheng, Hao Zheng, Henry K. Chu, Jiancheng Zeng, and Kang Li</p>
+          <div class="venue" aria-label="Publication metadata">
+            <span class="pill">Sci. Robot. 11, eadu0590</span>
+            <span class="pill">DOI: 10.1126/scirobotics.adu0590</span>
+            <span class="pill">Published May 2026</span>
+          </div>
+          <div class="actions">
+            <a class="button" href="scirobotics.adu0590.pdf">Paper PDF</a>
+            <a class="button secondary" href="scirobotics.adu0590_sm.pdf">Supplementary Materials</a>
+            <a class="button secondary" href="#movies">Watch Movies</a>
+            <a class="button secondary" href="https://doi.org/10.1126/scirobotics.adu0590">DOI</a>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="Featured movie">
+          <video controls preload="metadata" playsinline muted>
+            <source src="adu0590_movie_s3.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="panel-caption">Movie S3 highlights arm-arm coordination and key decompression procedures.</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="abstract">
+        <h2>Abstract</h2>
+        <p class="lead">Lumbar degenerative diseases can compress spinal nerves and require decompression surgery. This work presents a robotic system for minimally invasive anterior lumbar nerve decompression, using three slender 2 mm robotic arms with 18 degrees of freedom to navigate through the intervertebral disc space. The system integrates an endoscope, a laser optical fiber, and a gripper through a slender trocar, enabling coordinated visualization, hemostasis, resection, and tissue manipulation in narrow anatomical spaces.</p>
+      </section>
+
+      <section id="system">
+        <h2>System Highlights</h2>
+        <div class="grid three">
+          <article class="card">
+            <span class="stat">2 mm</span>
+            <h3>Slender robotic arms</h3>
+            <p>Three compact robotic arms are designed to reach the posterior area through the narrow intervertebral disc space.</p>
+          </article>
+          <article class="card">
+            <span class="stat">18 DoF</span>
+            <h3>Dexterous navigation</h3>
+            <p>Concentric push-pull robot structures provide the dexterity needed for confined, tortuous surgical access.</p>
+          </article>
+          <article class="card">
+            <span class="stat">3 tools</span>
+            <h3>Coordinated instruments</h3>
+            <p>An endoscope, laser optical fiber, and gripper work together for visualization, tissue handling, hemostasis, and resection.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="validation">
+        <h2>Validation</h2>
+        <div class="grid three">
+          <article class="card">
+            <h3>Vertebral phantom</h3>
+            <p>System reachability and access to bilateral articular processes were evaluated using a three-dimensional printed vertebral phantom model.</p>
+          </article>
+          <article class="card">
+            <h3>In vivo animal experiment</h3>
+            <p>The robotic instruments were tested in a porcine spine experiment to demonstrate access through the intervertebral disc.</p>
+          </article>
+          <article class="card">
+            <h3>Human cadaver tests</h3>
+            <p>Cadaver experiments demonstrated key decompression procedures from the endoscopic camera perspective.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="movies">
+        <h2>Supplementary Movies</h2>
+        <div class="grid two">
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="adu0590_movie_s1.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-body">
+              <h3>Movie S1 · Basics of the robot system</h3>
+              <p>Instrument assembly, quick exchange, single-arm motion, and multi-arm coordination.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="adu0590_movie_s2.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-body">
+              <h3>Movie S2 · Performance of a single robot arm</h3>
+              <p>Path-following behavior of a dual-segment robot arm and its load-carrying capability.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="adu0590_movie_s3.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-body">
+              <h3>Movie S3 · Arm-arm coordination</h3>
+              <p>Coordinated manipulation and an animation of key decompression procedures using endoscopic visual feedback.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="adu0590_movie_s4.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-body">
+              <h3>Movie S4 · In vivo animal experiment</h3>
+              <p>Robotic instruments incise the intervertebral disc of a porcine spine and reach the posterior area.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="adu0590_movie_s5.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-body">
+              <h3>Movie S5 · Human cadaver tests</h3>
+              <p>Endoscopic camera videos show key procedures of decompression in a cadaver.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="resources">
+        <h2>Resources</h2>
+        <div class="resource-list">
+          <div class="resource">
+            <div>
+              <strong>Paper PDF</strong>
+              <span>Publisher version of the Science Robotics article.</span>
+            </div>
+            <a class="button" href="scirobotics.adu0590.pdf">Open PDF</a>
+          </div>
+          <div class="resource">
+            <div>
+              <strong>Supplementary Materials</strong>
+              <span>Results, supplementary tables, figures, and movie legends.</span>
+            </div>
+            <a class="button" href="scirobotics.adu0590_sm.pdf">Open PDF</a>
+          </div>
+          <div class="resource">
+            <div>
+              <strong>Movies S1 to S5</strong>
+              <span>Individual MP4 files are embedded above. A complete archive is included when hosted with the page.</span>
+            </div>
+            <a class="button" href="scirobotics.adu0590_movies_s1_to_s5.zip">Download ZIP</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="citation">
+        <h2>Citation</h2>
+        <pre><code>@article{Zhao2026RoboticSpinalSystem,
+  title   = {A minimally invasive robotic spinal surgical system for anterior lumbar nerve decompression},
+  author  = {Zhao, Qingxiang and Wang, Xiandi and Zhong, Xin and Zhu, Runfeng and Zhou, Peizhi and Pu, Dan and Lin, Baitao and Li, Tao and Sui, Shiyuan and Zhou, Haonan and Cheng, Yuxi and Zheng, Hao and Chu, Henry K. and Zeng, Jiancheng and Li, Kang},
+  journal = {Science Robotics},
+  volume  = {11},
+  number  = {114},
+  pages   = {eadu0590},
+  year    = {2026},
+  doi     = {10.1126/scirobotics.adu0590}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>Project page for Science Robotics article eadu0590. All materials are linked from the local project directory for GitHub Pages deployment.</p>
+    </footer>
+  </div>
+</body>
+</html>
