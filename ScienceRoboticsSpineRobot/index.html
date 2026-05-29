@@ -131,6 +131,26 @@
       letter-spacing: 0.08em;
     }
 
+    .institution-logos {
+      margin: 0 0 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .institution-logos img {
+      display: block;
+      width: auto;
+      max-width: 210px;
+      max-height: 58px;
+      object-fit: contain;
+    }
+
+    .institution-logos .seal-logo {
+      max-width: 58px;
+    }
+
     h1 {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
@@ -145,6 +165,22 @@
       color: var(--muted);
       font-size: 17px;
       max-width: 860px;
+    }
+
+    .authors sup,
+    .affiliations sup {
+      color: var(--accent-dark);
+      font-weight: 760;
+    }
+
+    .affiliations {
+      margin: 18px 0 0;
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      max-width: 940px;
     }
 
     .venue {
@@ -280,6 +316,10 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     .grid.two {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -325,6 +365,39 @@
     .video-body p {
       color: var(--muted);
       font-size: 14px;
+    }
+
+    .figure-stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .figure-card {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .figure-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--wash);
+    }
+
+    .figure-caption {
+      padding: 18px 20px 20px;
+      color: #405160;
+      font-size: 14px;
+      line-height: 1.62;
+      border-top: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+
+    .figure-caption strong {
+      color: var(--ink);
     }
 
     .resource-list {
@@ -394,6 +467,7 @@
       }
 
       .grid.three,
+      .grid.four,
       .grid.two {
         grid-template-columns: 1fr;
       }
@@ -434,6 +508,7 @@
         <div class="nav-links">
           <a href="#abstract">Abstract</a>
           <a href="#system">System</a>
+          <a href="#contents">Contents</a>
           <a href="#movies">Movies</a>
           <a href="#resources">Resources</a>
           <a href="#citation">Citation</a>
@@ -444,9 +519,21 @@
     <header class="hero" id="top">
       <div class="hero-inner">
         <div>
-          <p class="eyebrow">Science Robotics · 2026</p>
+          <div class="institution-logos" aria-label="Institution logos">
+            <img src="west-china-hospital-logo.png" alt="West China Hospital logo">
+            <img class="seal-logo" src="Sichuan_University_logo_(seal).svg" alt="Sichuan University seal">
+          </div>
+          <p class="eyebrow">Science Robotics &middot; 2026</p>
           <h1>A minimally invasive robotic spinal surgical system for anterior lumbar nerve decompression</h1>
-          <p class="authors">Qingxiang Zhao, Xiandi Wang, Xin Zhong, Runfeng Zhu, Peizhi Zhou, Dan Pu, Baitao Lin, Tao Li, Shiyuan Sui, Haonan Zhou, Yuxi Cheng, Hao Zheng, Henry K. Chu, Jiancheng Zeng, and Kang Li</p>
+          <p class="authors">Qingxiang Zhao<sup>1</sup>, Xiandi Wang<sup>2</sup>, Xin Zhong<sup>1</sup>, Runfeng Zhu<sup>1</sup>, Peizhi Zhou<sup>3</sup>, Dan Pu<sup>2</sup>, Baitao Lin<sup>1</sup>, Tao Li<sup>1</sup>, Shiyuan Sui<sup>1</sup>, Haonan Zhou<sup>1</sup>, Yuxi Cheng<sup>1</sup>, Hao Zheng<sup>4</sup>, Henry K. Chu<sup>4</sup>, Jiancheng Zeng<sup>5</sup>, and Kang Li<sup>1,6</sup></p>
+          <div class="affiliations" aria-label="Author affiliations">
+            <div><sup>1</sup> West China Biomedical Big Data Center, West China Hospital, Sichuan University, Chengdu 610041, China.</div>
+            <div><sup>2</sup> Medical Simulation Center, West China Hospital, Sichuan University, Chengdu 610041, China.</div>
+            <div><sup>3</sup> Department of Neurosurgery, West China Hospital, Sichuan University, Chengdu 610041, China.</div>
+            <div><sup>4</sup> Department of Mechanical Engineering, Hong Kong Polytechnic University, Kowloon, Hong Kong SAR.</div>
+            <div><sup>5</sup> Department of Orthopedics, West China Hospital, Sichuan University, Chengdu 610041, China.</div>
+            <div><sup>6</sup> Sichuan University-Pittsburgh Institute, Sichuan University, Chengdu 610041, China.</div>
+          </div>
           <div class="venue" aria-label="Publication metadata">
             <span class="pill">Sci. Robot. 11, eadu0590</span>
             <span class="pill">DOI: 10.1126/scirobotics.adu0590</span>
@@ -473,12 +560,17 @@
     <main>
       <section id="abstract">
         <h2>Abstract</h2>
-        <p class="lead">Lumbar degenerative diseases can compress spinal nerves and require decompression surgery. This work presents a robotic system for minimally invasive anterior lumbar nerve decompression, using three slender 2 mm robotic arms with 18 degrees of freedom to navigate through the intervertebral disc space. The system integrates an endoscope, a laser optical fiber, and a gripper through a slender trocar, enabling coordinated visualization, hemostasis, resection, and tissue manipulation in narrow anatomical spaces.</p>
+        <p class="lead">Lumbar degenerative diseases, primarily caused by pathological tissues compressing spinal nerves, typically necessitate surgical intervention&mdash;specifically lumbar nerve decompression&mdash;to alleviate pain. Although the anterior decompression approach demonstrates notable advantages, such as reduced bleeding and shorter postoperative hospitalization stays, compared with the conventional posterior approach, patients may still experience incomplete decompression because of various instrumental shortcomings, including restricted visibility and insufficiency of distal dexterity. In this study, we present a robotic surgical system for minimally invasive anterior lumbar nerve decompression, which comprises three slender robotic arms (2 millimeters in outer diameter) with high dexterity (18 degrees of freedom), facilitating effective navigation through the narrow intervertebral disc space to reach the posterior area. Each robot arm is based on concentric push-pull robot structure, forming three robotized instruments: an endoscope for visualization, a laser optical fiber for hemostasis and resection, and a gripper for tissue manipulation. These components are integrated through the hollow lumen of a slender trocar, and multi-instrument coordination enables effective decompression procedure with wide view. System performance was first validated using a three-dimensional&ndash;printed vertebral phantom model to confirm accessibility to bilateral articular processes. Subsequently, in vivo animal experiment and human cadaver tests were conducted to further demonstrate the full capabilities in performing minimally invasive lumbar nerve decompression. This study demonstrates the potential of the robotic system to facilitate surgical procedures in narrow, confined, and tortuous anatomical spaces, addressing the key limitations of conventional instruments in anterior lumbar nerve decompression.</p>
       </section>
 
       <section id="system">
         <h2>System Highlights</h2>
-        <div class="grid three">
+        <div class="grid four">
+          <article class="card">
+            <span class="stat">Surgical application</span>
+            <h3>Minimally invasive anterior lumbar nerve decompression</h3>
+            <p>The robotic system supports anterior access while extending dexterous decompression toward posterior spinal regions that are difficult to reach with conventional tools.</p>
+          </article>
           <article class="card">
             <span class="stat">2 mm</span>
             <h3>Slender robotic arms</h3>
@@ -494,6 +586,21 @@
             <h3>Coordinated instruments</h3>
             <p>An endoscope, laser optical fiber, and gripper work together for visualization, tissue handling, hemostasis, and resection.</p>
           </article>
+        </div>
+      </section>
+
+      <section id="contents">
+        <h2>Contents</h2>
+        <div class="figure-stack">
+          <figure class="figure-card">
+            <img src="Figure 1.webp" alt="Figure 1. Robotic system designed for minimally invasive anterior lumbar nerve decompression." loading="lazy">
+            <figcaption class="figure-caption"><strong>Robotic system designed for minimally invasive anterior lumbar nerve decompression.</strong> (A) Bedside robot. The robotized instruments and actuation unit are mounted on a rigid robotic arm. (B) Surgeon control console. Surgeons manipulate two joysticks to control instruments, with endoscopic views displayed on screens. (C) Actuation unit for the instruments and the guiding trocar, supporting rapid instrument component release and assembly. (D) Steerable sections of instruments and the guiding trocar, featuring six specialized channels for instruments and saline circulation. (E) Detached instrument components and actuation components. (F) Steerable segments of the dual-segment architecture. (G) Tenon-mortise slits of the steerable segment. (H) Passive compliant section featuring "I"-shaped slits. (I) Schematic representation of the CPPR-based steerable segment. Each segment is formed by two concentric hollow steel tubes, facilitating the integration of a secondary segment or tip tool; this dual-segment design provides enhanced dexterity and an expanded operational workspace.</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <img src="Figure 4.webp" alt="Figure 4. Robot-assisted surgical protocol for anterior minimally invasive decompression." loading="lazy">
+            <figcaption class="figure-caption"><strong>Robot-assisted surgical protocol for anterior minimally invasive decompression.</strong> (A) The trocar is advanced through the anatomical corridor connecting the incision port to the vertebral body. (B) Initial limited visualization of the vertebra after the establishment of the surgical corridor. (C) Resection of the intervertebral disc by the thulium laser fiber, exposing the posterior spinal area. (D) Saline irrigation of the surgical site to facilitate laser resection and maintain endoscopic camera clarity. (E) Simultaneous deployment of the three robotic instruments at the right posterior spinal region for osteophyte resection. (F) Precise instrumentation control enabling access to the left posterior area, allowing for the treatment of central posterior stenosis. (G) Nerve root retraction using the gripper to mitigate the risk of iatrogenic injury during decompression. (H) Successful retrieval of resected degenerative tissue by the gripper. (I) Manual implantation of the fusion cage to restore spinal stability after the decompression procedure.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -524,7 +631,7 @@
               Your browser does not support the video tag.
             </video>
             <div class="video-body">
-              <h3>Movie S1 · Basics of the robot system</h3>
+              <h3>Movie S1 &middot; Basics of the robot system</h3>
               <p>Instrument assembly, quick exchange, single-arm motion, and multi-arm coordination.</p>
             </div>
           </article>
@@ -535,7 +642,7 @@
               Your browser does not support the video tag.
             </video>
             <div class="video-body">
-              <h3>Movie S2 · Performance of a single robot arm</h3>
+              <h3>Movie S2 &middot; Performance of a single robot arm</h3>
               <p>Path-following behavior of a dual-segment robot arm and its load-carrying capability.</p>
             </div>
           </article>
@@ -546,7 +653,7 @@
               Your browser does not support the video tag.
             </video>
             <div class="video-body">
-              <h3>Movie S3 · Arm-arm coordination</h3>
+              <h3>Movie S3 &middot; Arm-arm coordination</h3>
               <p>Coordinated manipulation and an animation of key decompression procedures using endoscopic visual feedback.</p>
             </div>
           </article>
@@ -557,7 +664,7 @@
               Your browser does not support the video tag.
             </video>
             <div class="video-body">
-              <h3>Movie S4 · In vivo animal experiment</h3>
+              <h3>Movie S4 &middot; In vivo animal experiment</h3>
               <p>Robotic instruments incise the intervertebral disc of a porcine spine and reach the posterior area.</p>
             </div>
           </article>
@@ -568,7 +675,7 @@
               Your browser does not support the video tag.
             </video>
             <div class="video-body">
-              <h3>Movie S5 · Human cadaver tests</h3>
+              <h3>Movie S5 &middot; Human cadaver tests</h3>
               <p>Endoscopic camera videos show key procedures of decompression in a cadaver.</p>
             </div>
           </article>
